@@ -1,0 +1,46 @@
+name: lean-checks
+
+on:
+  push:
+    paths:
+      - 'lean-checks/**'
+      - 'lean-toolchain'
+      - '.github/workflows/lean-check.yml'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Install the pinned Lean toolchain
+        run: elan toolchain install "$(cat lean-toolchain)"
+
+      - name: Type-check every file in lean-checks
+        run: |
+          mkdir -p results
+          fail=0
+          for f in lean-checks/*.lean; do
+            log="results/$(basename "$f").log"
+            if elan run "$(cat lean-toolchain)" lean "$f" > "$log" 2>&1; then
+              echo "PASS $f"
+            else
+              echo "FAIL $f"
+              fail=1
+            fi
+            cat "$log"
+          done
+          exit $fail
+
+      - name: Upload per-file results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-results
+          path: results/
