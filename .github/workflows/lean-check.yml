@@ -3,7 +3,7 @@ name: lean-checks
 on:
   push:
     paths:
-      - 'lean-checks/**'
+      - 'lean-checks/**/*.lean'
       - 'lean-toolchain'
       - 'lakefile.toml'
       - 'Formulas.lean'
