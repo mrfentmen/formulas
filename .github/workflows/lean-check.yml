@@ -5,12 +5,15 @@ on:
     paths:
       - 'lean-checks/**'
       - 'lean-toolchain'
+      - 'lakefile.toml'
+      - 'Formulas.lean'
       - '.github/workflows/lean-check.yml'
   workflow_dispatch:
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -22,13 +25,21 @@ jobs:
       - name: Install the pinned Lean toolchain
         run: elan toolchain install "$(cat lean-toolchain)"
 
+      - name: Resolve dependencies and fetch the Mathlib cache
+        run: |
+          lake update
+          lake exe cache get
+
+      - name: Build the project library
+        run: lake build
+
       - name: Type-check every file in lean-checks
         run: |
           mkdir -p results
           fail=0
           for f in lean-checks/*.lean; do
             log="results/$(basename "$f").log"
-            if elan run "$(cat lean-toolchain)" lean "$f" > "$log" 2>&1; then
+            if lake env lean "$f" > "$log" 2>&1; then
               echo "PASS $f"
             else
               echo "FAIL $f"
