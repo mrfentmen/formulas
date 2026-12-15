@@ -131,6 +131,6 @@ theorem cm_damped_unstable_example :
     det 0.45, all as required. -/
 theorem cm_jury_stable_quantities :
     (3 : ℝ) / 10 * (3 / 10) - 4 / 100 = 5 / 100 ∧
-    4 - 2 * (3 / 10 + 3 / 10) + 3 / 10 * (3 / 10) - 4 / 100 = 285 / 100 ∧
+    (4 : ℝ) - 2 * (3 / 10 + 3 / 10) + 3 / 10 * (3 / 10) - 4 / 100 = 285 / 100 ∧
     (1 - 3 / 10 : ℝ) * (1 - 3 / 10) - 4 / 100 = 45 / 100 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
