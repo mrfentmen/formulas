@@ -87,7 +87,7 @@ theorem cu_theta_bound_numbers :
 theorem cu_expected_steps (q : ℝ) (hq : q ≠ 1) (n : ℕ) :
     ∑ k ∈ Finset.range n, q ^ (k + 1) = q * (1 - q ^ n) / (1 - q) := by
   induction n with
-  | zero => simp
+  | zero => simp [Finset.sum_range_zero]
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
     field_simp
