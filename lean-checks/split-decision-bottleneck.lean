@@ -18,7 +18,6 @@ theorem deadline_miss (N T D : ℝ) (h : D < N * T) : ¬ N * T ≤ D :=
 theorem chain_fits_iff (N T D : ℝ) (hT : 0 < T) :
     N * T ≤ D ↔ N ≤ D / T := by
   rw [le_div_iff₀ hT]
-  constructor <;> intro h <;> linarith [h]
 
 /-- Deeper chain, later action: cost is monotone in N for T ≥ 0. -/
 theorem cost_mono_steps (N₁ N₂ T : ℝ) (hT : 0 ≤ T) (h : N₁ ≤ N₂) :
