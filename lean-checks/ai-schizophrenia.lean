@@ -13,7 +13,7 @@ import Mathlib
 /-- Vanderbilt records arithmetic: 18 of 28 amplifier cases is 9/14,
     about 64.3 percent; co-author count zero. -/
 theorem vanderbilt_amplifier :
-    (18 : ℚ) / 28 = 9 / 14 ∧ 64 / 100 < 9 / 14 ∧ (9 : ℚ) / 14 < 65 / 100 := by
+    (18 : ℚ) / 28 = 9 / 14 ∧ (64 : ℚ) / 100 < 9 / 14 ∧ (9 : ℚ) / 14 < 65 / 100 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 /-- Vanderbilt rate form: 28 of 215712 is below 1 in 1000. -/
