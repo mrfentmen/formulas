@@ -33,7 +33,7 @@ theorem evidenced_span : (138 : ℚ) / 10 - 38 / 10 = 10 := by norm_num
     Formalization says approx 72.5 percent; exact fraction is 50/69. -/
 theorem lifeless_share :
     (10 : ℚ) / (138 / 10) = 50 / 69 ∧
-    72 / 100 < 50 / 69 ∧ (50 : ℚ) / 69 < 73 / 100 := by
+    (72 : ℚ) / 100 < 50 / 69 ∧ (50 : ℚ) / 69 < 73 / 100 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 /-- Life share at most 27.5 percent form: complement of 50/69 is 19/69,
