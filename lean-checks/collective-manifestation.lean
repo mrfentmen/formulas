@@ -130,7 +130,7 @@ theorem cm_damped_unstable_example :
 /-- Jury quantities for the stable example: (i) 0.05, (ii) 2.85,
     det 0.45, all as required. -/
 theorem cm_jury_stable_quantities :
-    (0.3 : ℝ) * 0.3 - 0.04 = 0.05 ∧
-    4 - 2 * (0.3 + 0.3) + 0.3 * 0.3 - 0.04 = 2.85 ∧
-    (1 - 0.3 : ℝ) * (1 - 0.3) - 0.04 = 0.45 := by
+    (3 : ℝ) / 10 * (3 / 10) - 4 / 100 = 5 / 100 ∧
+    4 - 2 * (3 / 10 + 3 / 10) + 3 / 10 * (3 / 10) - 4 / 100 = 285 / 100 ∧
+    (1 - 3 / 10 : ℝ) * (1 - 3 / 10) - 4 / 100 = 45 / 100 := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
