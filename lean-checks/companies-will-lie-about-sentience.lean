@@ -58,7 +58,9 @@ theorem belief_bounds (setup exits : ℝ)
 
 /-- Equal setup and exits give B = 1/2. -/
 theorem belief_equal (s : ℝ) (hs : s ≠ 0) :
-    s / (s + s) = 1 / 2 := by field_simp; ring
+    s / (s + s) = 1 / 2 := by
+  rw [show s + s = 2 * s by ring]
+  field_simp
 
 /-- Competition term: a rival announcement raising claim payoff by G
     and lowering denial payoff by Q raises Delta U_C,D by G + Q. -/
