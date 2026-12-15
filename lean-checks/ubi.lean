@@ -100,7 +100,9 @@ theorem delay_thresholds :
     (5 : ℚ) < 10 ∧ (10 : ℚ) < 15 := by norm_num
 
 /-- Adobe arithmetic correction, Reported result 2:
-    6.76 / 1.13 = 676/113, increase 6.76 - 676/113 = 88/113 ≈ 0.78. -/
+    6.76 / 1.13 = 676/113, increase 6.76 - 676/113 = 2197/2825 ≈ 0.78.
+    Correction: formalization stated 88/113, Lean norm_num refuted it;
+    exact value is 2197/2825. -/
 theorem adobe_arithmetic :
     (676 : ℚ) / 100 / (113 / 100) = 676 / 113 ∧
-    (676 : ℚ) / 100 - 676 / 113 = 88 / 113 := by norm_num
+    (676 : ℚ) / 100 - 676 / 113 = 2197 / 2825 := by norm_num
