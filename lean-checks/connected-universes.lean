@@ -90,7 +90,8 @@ theorem cu_expected_steps (q : ℝ) (hq : q ≠ 1) (n : ℕ) :
   | zero => rw [Finset.range_zero, Finset.sum_empty]; simp
   | succ n ih =>
     rw [Finset.sum_range_succ, ih]
-    field_simp
+    have h1 : (1 : ℝ) - q ≠ 0 := sub_ne_zero_of_ne (Ne.symm hq)
+    field_simp [h1]
     ring
 
 /-- Terminal condition arithmetic: total activity zero with every
