@@ -18,7 +18,8 @@ import Mathlib
     At C = theta, F is half of Fmax. -/
 theorem free_will_half (Fmax theta : ℝ) (htheta : theta ≠ 0) :
     Fmax * theta / (theta + theta) = Fmax / 2 := by
-  field_simp; ring
+  rw [show theta + theta = 2 * theta by ring]
+  field_simp
 
 /-- F is nonnegative for Fmax, C, theta nonnegative with C + theta > 0. -/
 theorem free_will_nonneg (Fmax C theta : ℝ)
