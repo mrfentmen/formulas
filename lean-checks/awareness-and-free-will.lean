@@ -20,6 +20,7 @@ theorem free_will_half (Fmax theta : ℝ) (htheta : theta ≠ 0) :
     Fmax * theta / (theta + theta) = Fmax / 2 := by
   rw [show theta + theta = 2 * theta by ring]
   field_simp
+  ring
 
 /-- F is nonnegative for Fmax, C, theta nonnegative with C + theta > 0. -/
 theorem free_will_nonneg (Fmax C theta : ℝ)
