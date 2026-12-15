@@ -59,7 +59,7 @@ theorem borrowed_counterexample_values :
     A bigger finite number is still finite. -/
 theorem finite_counts_ratio :
     (10 : ℕ) ^ 272000 = 10 ^ 271500 * 10 ^ 500 := by
-  rw [← pow_add]; norm_num
+  rw [← pow_add]
 
 /-- Planck curvature interval, Reported result 2 arithmetic:
     0.001 - 0.002 = -0.001 and 0.001 + 0.002 = 0.003,
