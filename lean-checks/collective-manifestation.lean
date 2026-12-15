@@ -132,4 +132,5 @@ theorem cm_damped_unstable_example :
 theorem cm_jury_stable_quantities :
     (0.3 : ℝ) * 0.3 - 0.04 = 0.05 ∧
     4 - 2 * (0.3 + 0.3) + 0.3 * 0.3 - 0.04 = 2.85 ∧
-    (1 - 0.3 : ℝ) * (1 - 0.3) - 0.04 = 0.45 := by norm_num
+    (1 - 0.3 : ℝ) * (1 - 0.3) - 0.04 = 0.45 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
