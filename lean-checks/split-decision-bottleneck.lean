@@ -63,3 +63,23 @@ theorem escapes_confirm {System : Type*} (works removes : System → Prop)
     (h : ∀ s, works s → removes s) (s : System) (hs : works s) :
     removes s :=
   h s hs
+
+/-- Simultaneity form, added v3: parallel think-and-act costs the
+    maximum of thinking and moving time; sequential chain-then-act
+    costs the sum. Parallel never costs more, and costs strictly
+    less whenever both take positive time. -/
+theorem split_parallel_le_sequential (think move : ℚ)
+    (ht : 0 ≤ think) (hm : 0 ≤ move) :
+    max think move ≤ think + move := by
+  rcases le_total think move with h | h <;> simp [max_eq_right h, max_eq_left h] <;> linarith
+
+theorem split_parallel_lt_sequential (think move : ℚ)
+    (ht : 0 < think) (hm : 0 < move) :
+    max think move < think + move := by
+  rcases le_total think move with h | h <;> simp [max_eq_right h, max_eq_left h] <;> linarith
+
+/-- Deadline consequence: a deadline that fits the parallel cost
+    can still miss the sequential cost. Witness: think 3, move 3,
+    deadline 4. -/
+theorem split_deadline_witness :
+    max (3 : ℚ) 3 ≤ 4 ∧ ¬ ((3 : ℚ) + 3 ≤ 4) := by norm_num
